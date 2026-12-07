@@ -1,7 +1,57 @@
 {
-  "updated_at": "2026-12-07 06:48 UTC",
-  "version": "2026.12.07-bb58c70",
+  "updated_at": "2026-12-07 08:19 UTC",
+  "version": "2026.12.07-6d6b416",
   "apps": [
+    {
+      "id": "t33_smartvci_suite",
+      "name": "T33 Smart VCI ＋ Android Auto 電瓶監控（整合雙模版）",
+      "description": "單一整合套件：手機端一支 App 同時具備「🔧 Wi-Fi SoftAP T33 寫碼/備份主控台」與「🔋 BLE + Android Auto 電瓶即時監控 (含 6-STEP 公式 + TinyML CCA 模型)」；車端 T-CAN485/WeAct 韌體採 NVS 乾淨隔離雙模（開機預設低功耗 BLE Listen-Only，短按 BOOT 或手機一鍵切 Wi-Fi 寫碼模式）。",
+      "icon": "🚘",
+      "targets": [
+        {
+          "device": "tcan485",
+          "device_name": "LilyGO T-CAN485 (Dual-Mode BLE+VCI)",
+          "chip_family": "ESP32",
+          "version": "0.2.0-6d6b416",
+          "built_at": "2026-12-07 08:19 UTC",
+          "sd_bin": "firmware/t33_smartvci/T33SmartVCI_v0.2.0_TCAN485.bin",
+          "sd_filename": "T33SmartVCI_v0.2.0_TCAN485.bin",
+          "sd_size": 1193552,
+          "sd_sha256": "ffc6fbff636a7ee57a9271d00510411e76f9ac252a11fe37f66e7752305a0067",
+          "merged_bin": "firmware/t33_smartvci/t33_smartvci_tcan485_merged.bin",
+          "merged_filename": "t33_smartvci_tcan485_merged.bin",
+          "merged_size": 1259088,
+          "merged_sha256": "b6d8436ff5bffec4b8480b5c0923c94640ee3db6a56ead27f6aac6ca50ff7577",
+          "manifest": "firmware/t33_smartvci/manifest_tcan485.json"
+        },
+        {
+          "device": "weact_can485",
+          "device_name": "WeAct CAN485 (Dual-Mode BLE+VCI)",
+          "chip_family": "ESP32",
+          "version": "0.2.0-6d6b416",
+          "built_at": "2026-12-07 08:19 UTC",
+          "sd_bin": "firmware/t33_smartvci/T33SmartVCI_v0.2.0_WeAct.bin",
+          "sd_filename": "T33SmartVCI_v0.2.0_WeAct.bin",
+          "sd_size": 1193632,
+          "sd_sha256": "7b279f9d940edccd247b1880f5446bd5df125bbb83f6c5588e4d5271df934151",
+          "merged_bin": "firmware/t33_smartvci/t33_smartvci_weact_merged.bin",
+          "merged_filename": "t33_smartvci_weact_merged.bin",
+          "merged_size": 1259168,
+          "merged_sha256": "5ccf9d9c3e74a04a8a9d5441ab6c4383a2244cd55f3f743e0af5c3dc3ccf915b",
+          "manifest": "firmware/t33_smartvci/manifest_weact.json"
+        }
+      ],
+      "android_apk": {
+        "path": "firmware/t33_smartvci/T33SmartVCI_v0.2.0.apk",
+        "filename": "T33SmartVCI_v0.2.0.apk",
+        "short_label": "T33 Smart VCI 整合版 APK",
+        "label": "T33 Smart VCI ＋ Android Auto 整合版 APK（v0.2.0）",
+        "hint": "整合 VCI 寫碼主控台 + Android Auto 4 頁車機電瓶圖卡 + BLE (CAN-GW-BLE) + 6-STEP & TinyML CCA 推論",
+        "version": "0.2.0",
+        "size": 42731112,
+        "sha256": "9d60560cd9b95ecbf817bdad23a80370b34e1233c4e6f46ebe8d892140227fae"
+      }
+    },
     {
       "id": "can_android_auto",
       "name": "CAN 電瓶監控 (Android Auto)",

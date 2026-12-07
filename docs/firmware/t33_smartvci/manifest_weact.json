@@ -1,0 +1,16 @@
+{
+  "name": "T33 Smart VCI Dual-Mode (WeAct CAN485 (Dual-Mode BLE+VCI))",
+  "version": "0.2.0-6d6b416",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "t33_smartvci_weact_merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
