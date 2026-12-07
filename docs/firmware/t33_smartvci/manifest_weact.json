@@ -1,6 +1,6 @@
 {
-  "name": "T33 Smart VCI (WeAct CAN485 Dual-Mode+OTA)",
-  "version": "0.2.1-683aac6",
+  "name": "T33 Smart VCI (WeAct CAN485 Dual-Mode+OTA+ColdStart)",
+  "version": "0.3.0-14fa8f8",
   "new_install_prompt_erase": false,
   "builds": [
     {
