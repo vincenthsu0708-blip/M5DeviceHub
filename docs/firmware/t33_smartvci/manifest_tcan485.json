@@ -1,6 +1,6 @@
 {
-  "name": "T33 Smart VCI Dual-Mode (LilyGO T-CAN485 (Dual-Mode BLE+VCI))",
-  "version": "0.2.0-6d6b416",
+  "name": "T33 Smart VCI (LilyGO T-CAN485 Dual-Mode+OTA)",
+  "version": "0.2.1-683aac6",
   "new_install_prompt_erase": false,
   "builds": [
     {
