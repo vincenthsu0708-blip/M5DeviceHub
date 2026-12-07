@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M5DeviceHub — 車載 CAN 與 M5Stack 下載／燒錄中心</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #131e33;
+      --surface-2: #1a2844;
+      --border: #273a5e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --purple: #818cf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    header {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(34, 197, 94, 0.10));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 24px;
+      margin-bottom: 24px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .badge.green {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 32px);
+      letter-spacing: 0.3px;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .meta-bar {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .quick-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      color: #0b1220;
+      background: linear-gradient(135deg, #38bdf8, #4ade80);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .quick-btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .card-icon {
+      font-size: 34px;
+      line-height: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .apk-box, .target-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .box-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .box-hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1220;
+    }
+    .btn-green {
+      background: var(--green);
+      color: #052e16;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn:hover { filter: brightness(1.07); }
+    .file-meta {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-all;
+    }
+    .guide {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 24px;
+    }
+    .guide h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: var(--accent);
+    }
+    .guide ol {
+      margin: 0;
+      padding-left: 20px;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+    .guide li { margin-bottom: 6px; }
+    .empty-note {
+      font-size: 13px;
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.10);
+      border: 1px solid rgba(245, 158, 11, 0.30);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 12px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-row">
+        <span class="badge">M5DeviceHub</span>
+        <span class="badge green">Android Auto APK ＋ Web Serial 燒錄中心</span>
+      </div>
+      <h1>🚗 車載 CAN 與 M5Stack 下載／燒錄中心</h1>
+      <p class="subtitle">集中提供 Android Auto 電瓶監控 APK 與 ESP32 / M5Stack 裝置韌體下載（僅發布編譯產物，不含私人原始碼與車型機密資料）。</p>
+      <div class="meta-bar">
+        <span id="meta-updated">更新時間：載入中...</span>
+        <span id="meta-version">目錄版本：--</span>
+      </div>
+      <div id="quick-nav" class="quick-nav"></div>
+    </header>
+
+    <main id="app-list">
+      <div class="card"><p>正在載入下載清單...</p></div>
+    </main>
+
+    <section class="guide">
+      <h3>📱 Android Auto 免審核 APK 安裝與實車顯示步驟</h3>
+      <ol>
+        <li>使用手機瀏覽器點擊上方「<strong>下載 APK</strong>」並完成安裝（若系統提示未知來源安裝，請先允許瀏覽器安裝）。</li>
+        <li>開啟手機「設定」→ 搜尋「<strong>Android Auto</strong>」→ 滑至最底部，連續點擊「<strong>版本</strong>」10 次啟用開發者模式。</li>
+        <li>點擊右上角選單（⋮）→ 進入「<strong>開發人員設定</strong>」→ 勾選「<strong>不明的來源 (Unknown sources)</strong>」。</li>
+        <li>連接車機（有線或無線 Android Auto 皆可），於車機媒體 App 清單中開啟「<strong>CAN 電瓶監控</strong>」即可即時檢視電瓶數據與歷程圖卡。</li>
+      </ol>
+    </section>
+
+    <footer>
+      M5DeviceHub • Powered by GitHub Pages &amp; ESP Web Tools
+    </footer>
+  </div>
+
+  <script>
+    function formatBytes(bytes) {
+      if (!bytes && bytes !== 0) return "--";
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard?.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "已複製 SHA256 ✓";
+        setTimeout(() => (btn.textContent = old), 1600);
+      });
+    }
+
+    async function loadCatalog() {
+      const appList = document.getElementById("app-list");
+      const quickNav = document.getElementById("quick-nav");
+      try {
+        const res = await fetch("firmware/catalog.json?t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+
+        document.getElementById("meta-updated").textContent = "更新時間：" + (data.updated_at || "--");
+        document.getElementById("meta-version").textContent = "目錄版本：" + (data.version || "--");
+
+        appList.innerHTML = "";
+        quickNav.innerHTML = "";
+
+        (data.apps || []).forEach((app) => {
+          if (app.android_apk) {
+            const q = document.createElement("a");
+            q.className = "quick-btn";
+            q.href = app.android_apk.path;
+            q.setAttribute("download", app.android_apk.filename);
+            q.textContent = "⬇️ " + (app.android_apk.short_label || app.name) + " (v" + app.android_apk.version + ")";
+            quickNav.appendChild(q);
+          }
+
+          const card = document.createElement("article");
+          card.className = "card";
+          card.id = app.id;
+
+          let html = `
+            <div class="card-head">
+              <div class="card-icon">${app.icon || "📦"}</div>
+              <div>
+                <h2>${app.name}</h2>
+                <p>${app.description || ""}</p>
+              </div>
+            </div>
+          `;
+
+          if (app.android_apk) {
+            const apk = app.android_apk;
+            html += `
+              <div class="apk-box">
+                <div class="box-title">🤖 ${apk.label}</div>
+                <div class="box-hint">${apk.hint || ""}</div>
+                <div class="actions">
+                  <a class="btn btn-green" href="${apk.path}" download="${apk.filename}">⬇️ 下載 APK (v${apk.version} • ${formatBytes(apk.size)})</a>
+                  <button class="btn btn-outline" type="button" onclick="copyText('${apk.sha256}', this)">複製 SHA256</button>
+                </div>
+                <div class="file-meta">檔名：${apk.filename}<br>SHA256：${apk.sha256}</div>
+              </div>
+            `;
+          }
+
+          if (app.targets && app.targets.length > 0) {
+            app.targets.forEach((t) => {
+              html += `
+                <div class="target-box">
+                  <div class="box-title">⚡ ${t.device_name} (${t.chip_family}) — v${t.version}</div>
+                  <div class="box-hint">建置時間：${t.built_at || "--"}</div>
+                  <div class="actions">
+                    ${t.manifest ? `<esp-web-install-button manifest="${t.manifest}"><button slot="activate" class="btn btn-primary">🔌 Chrome USB 網頁燒錄</button></esp-web-install-button>` : ""}
+                    ${t.sd_bin ? `<a class="btn btn-outline" href="${t.sd_bin}" download="${t.sd_filename}">💾 下載純 App .bin (${formatBytes(t.sd_size)})</a>` : ""}
+                    ${t.merged_bin ? `<a class="btn btn-outline" href="${t.merged_bin}" download="${t.merged_filename}">📦 下載合併檔 merged.bin (${formatBytes(t.merged_size)})</a>` : ""}
+                  </div>
+                  ${t.sd_sha256 ? `<div class="file-meta">SHA256：${t.sd_sha256}</div>` : ""}
+                </div>
+              `;
+            });
+          } else if (!app.android_apk) {
+            html += `<div class="empty-note">⏳ 尚未發布此項目韌體（將於 Phase 2 實車驗證完成後上架）。</div>`;
+          }
+
+          card.innerHTML = html;
+          appList.appendChild(card);
+        });
+      } catch (err) {
+        appList.innerHTML = `<div class="card"><p style="color:#f87171;">無法載入 catalog.json：${err.message}</p></div>`;
+      }
+    }
+
+    loadCatalog();
+  </script>
+</body>
+</html>

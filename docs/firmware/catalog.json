@@ -1,0 +1,30 @@
+{
+  "updated_at": "2026-12-07 05:44 UTC",
+  "version": "2026.12.07-53aec22",
+  "apps": [
+    {
+      "id": "can_android_auto",
+      "name": "CAN 電瓶監控 (Android Auto)",
+      "description": "透過 BLE (CAN-GW-BLE) 接收 T-CAN485 / WeAct CAN485 車載電瓶遙測資料（電壓、電流、溫度、車輛狀態、SOH / CCA），並以 Media3 免審核架構呈現於 Android Auto 車機畫面，與無線 Android Auto 完美並存。",
+      "icon": "🔋",
+      "targets": [],
+      "android_apk": {
+        "path": "firmware/can_android_auto/CanBatteryAuto_v0.1.0-mvp.apk",
+        "filename": "CanBatteryAuto_v0.1.0-mvp.apk",
+        "short_label": "CAN 電瓶監控 APK",
+        "label": "Android Auto 車用監控 APK（Phase 1.5｜內建模擬器＋BLE＋6-STEP 公式＋TinyML CCA 模型）",
+        "hint": "不搶音樂 Audio Focus｜支援 512×512 四頁車機圖卡（即時總覽／電壓歷程 11.4V 警戒線／電流與溫度／SOH & CCA 診斷）｜安裝後請開啟 Android Auto「不明的來源」",
+        "version": "0.1.0-mvp",
+        "size": 24018956,
+        "sha256": "b37ecc3476a90270ada53e78060f4ccfdacfae6119931c973d954c300fb7124f"
+      }
+    },
+    {
+      "id": "can_gateway_ble",
+      "name": "T-CAN485 / WeAct CAN 閘道韌體（Phase 2 預留）",
+      "description": "ESP32 車載 CAN 匯流排只聽模式 (TWAI_MODE_LISTEN_ONLY, 500 kbps) 閘道韌體，支援 Wi-Fi UDP 5005/5006 與 BLE GATT (CAN-GW-BLE) 雙模轉發。待 Android Auto 實車驗證完成後於此處開放 Chrome Web Serial 一鍵 USB 燒錄與 .bin 下載。",
+      "icon": "🚗",
+      "targets": []
+    }
+  ]
+}
