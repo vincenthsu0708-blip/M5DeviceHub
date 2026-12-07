@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-07 06:22 UTC",
-  "version": "2026.12.07-2b572d8",
+  "updated_at": "2026-12-07 06:48 UTC",
+  "version": "2026.12.07-bb58c70",
   "apps": [
     {
       "id": "can_android_auto",
@@ -21,10 +21,43 @@
     },
     {
       "id": "can_gateway_ble",
-      "name": "T-CAN485 / WeAct CAN 閘道韌體（Phase 2 預留）",
-      "description": "ESP32 車載 CAN 匯流排只聽模式 (TWAI_MODE_LISTEN_ONLY, 500 kbps) 閘道韌體，支援 Wi-Fi UDP 5005/5006 與 BLE GATT (CAN-GW-BLE) 雙模轉發。待 Android Auto 實車驗證完成後於此處開放 Chrome Web Serial 一鍵 USB 燒錄與 .bin 下載。",
+      "name": "T-CAN485 / WeAct CAN 閘道韌體（Wi-Fi + BLE 雙模）",
+      "description": "ESP32 車載 CAN 匯流排只聽模式 (TWAI_MODE_LISTEN_ONLY, 500 kbps) 雙模閘道：同時支援 Wi-Fi UDP 5005/5006 (CoreS3/Tab5) 與 BLE GATT CAN-GW-BLE (無線 Android Auto 手機並存)，內建 11-ID 白名單含電瓶溫度與 6-STEP 啟動健康度推算。",
       "icon": "🚗",
-      "targets": []
+      "targets": [
+        {
+          "device": "tcan485",
+          "device_name": "LilyGO T-CAN485",
+          "chip_family": "ESP32",
+          "version": "2026.12.07-bb58c70",
+          "built_at": "2026-12-07 06:48 UTC",
+          "sd_bin": "firmware/can_gateway_ble/CanGatewayBle_TCAN485.bin",
+          "sd_filename": "CanGatewayBle_TCAN485.bin",
+          "sd_size": 1252048,
+          "sd_sha256": "feeeb49f357e99b432b8cabb3fd535e07aecccae464fef7d65991d5f342a6b0a",
+          "merged_bin": "firmware/can_gateway_ble/can_gateway_ble_tcan485_merged.bin",
+          "merged_filename": "can_gateway_ble_tcan485_merged.bin",
+          "merged_size": 1317584,
+          "merged_sha256": "a8800dd0e86fb2ad70d865ca84b6ec14b7e829c039733cb63a6016d54d001356",
+          "manifest": "firmware/can_gateway_ble/manifest_tcan485.json"
+        },
+        {
+          "device": "weact_can485",
+          "device_name": "WeAct CAN485",
+          "chip_family": "ESP32",
+          "version": "2026.12.07-bb58c70",
+          "built_at": "2026-12-07 06:48 UTC",
+          "sd_bin": "firmware/can_gateway_ble/CanGatewayBle_WeAct.bin",
+          "sd_filename": "CanGatewayBle_WeAct.bin",
+          "sd_size": 1252112,
+          "sd_sha256": "8b5502b5e611c7751e41be3eeada5040b1cc57d7784303a675c728c3470ef0bd",
+          "merged_bin": "firmware/can_gateway_ble/can_gateway_ble_weact_merged.bin",
+          "merged_filename": "can_gateway_ble_weact_merged.bin",
+          "merged_size": 1317648,
+          "merged_sha256": "d87ff706fdea9fc105d09b9cc23017601c2bc8f79dc03f8cc0c6a8fe71489a52",
+          "manifest": "firmware/can_gateway_ble/manifest_weact.json"
+        }
+      ]
     }
   ]
 }
