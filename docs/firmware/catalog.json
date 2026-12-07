@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-07 05:44 UTC",
-  "version": "2026.12.07-53aec22",
+  "updated_at": "2026-12-07 06:06 UTC",
+  "version": "2026.12.07-2882907",
   "apps": [
     {
       "id": "can_android_auto",
@@ -9,14 +9,14 @@
       "icon": "🔋",
       "targets": [],
       "android_apk": {
-        "path": "firmware/can_android_auto/CanBatteryAuto_v0.1.0-mvp.apk",
-        "filename": "CanBatteryAuto_v0.1.0-mvp.apk",
+        "path": "firmware/can_android_auto/CanBatteryAuto_v0.1.1-aa-fix.apk",
+        "filename": "CanBatteryAuto_v0.1.1-aa-fix.apk",
         "short_label": "CAN 電瓶監控 APK",
         "label": "Android Auto 車用監控 APK（Phase 1.5｜內建模擬器＋BLE＋6-STEP 公式＋TinyML CCA 模型）",
         "hint": "不搶音樂 Audio Focus｜支援 512×512 四頁車機圖卡（即時總覽／電壓歷程 11.4V 警戒線／電流與溫度／SOH & CCA 診斷）｜安裝後請開啟 Android Auto「不明的來源」",
-        "version": "0.1.0-mvp",
-        "size": 24018956,
-        "sha256": "b37ecc3476a90270ada53e78060f4ccfdacfae6119931c973d954c300fb7124f"
+        "version": "0.1.1-aa-fix",
+        "size": 24019076,
+        "sha256": "7db95414556c4c28e0cef80678d1c2770b72bd423ca0f55c90635884dc9724f1"
       }
     },
     {
