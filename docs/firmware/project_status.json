@@ -1,0 +1,160 @@
+{
+  "updated_at": "2026-12-08 11:47 UTC+8",
+  "project_name": "T33_SmartVCI_Suite",
+  "branch": "feat/android-auto-ble-battery",
+  "commit": "98c930c",
+  "current_version": "FW v0.3.1 (P33A/P02F Anti-Collision) ＋ Android App v0.4.0 (Phase 7 Cloud Sync)",
+  "summary": "Phase 0–3、5A/5B、6、7A/7B 開發與建置皆已完成並上架至 M5DeviceHub；目前重點為雲端 5 分鐘部署、FW v0.3.1 / App v0.4.0 實機更新與 Phase 4 實車整合驗證。",
+  "user_actions": [
+    {
+      "id": "cloud_deploy",
+      "priority": "high",
+      "status": "todo",
+      "badge": "需要您執行・約 5 分鐘",
+      "title": "1. 雲端後端與儀表板部署（T33_SmartVCI_Suite/cloud/README.md）",
+      "subtitle": "免費建立高資安（PostgreSQL RLS + TLS 1.3）電瓶遙測雲端、Email 告警與 Cloudflare Pages 私有儀表板。",
+      "steps": [
+        {
+          "heading": "步驟 1：建立 Supabase 資料庫（免費 500 MB）",
+          "items": [
+            "登入 Supabase 建立新專案（區域建議選 Tokyo 或 Singapore）。",
+            "於 SQL Editor 貼上並執行 T33_SmartVCI_Suite/cloud/supabase_schema.sql。",
+            "於 Authentication → Users 新增車主帳號（Email + 密碼），並停用公開註冊（避免陌生人建立帳號）。",
+            "記下 Project Settings → API 內的 Project URL 與 anon public Key。"
+          ]
+        },
+        {
+          "heading": "步驟 2：設定即時 Email 告警（Resend 免費 3,000 封/月）",
+          "items": [
+            "至 Resend 申請免費 API Key（或改填 ALERT_WEBHOOK_URL=https://ntfy.sh/<私密主題> 免信箱網域設定）。",
+            "部署 Edge Function（cloud/supabase/functions/battery-alert/index.ts）：",
+            "於 Supabase Database → Webhooks 新增觸發器：Table = public.battery_crank_events、Event = INSERT、URL = https://<project-ref>.supabase.co/functions/v1/battery-alert、Header = x-webhook-secret: <your_random_secret>。"
+          ],
+          "code": "supabase functions deploy battery-alert --no-verify-jwt\nsupabase secrets set RESEND_API_KEY=re_xxx ALERT_TO_EMAIL=you@example.com WEBHOOK_SECRET=your_random_secret"
+        },
+        {
+          "heading": "步驟 3：部署專屬儀表板至 Cloudflare Pages（免費）",
+          "items": [
+            "登入 Cloudflare Pages，連結私有倉庫或直接上傳 cloud/dashboard/ 資料夾（單一 index.html，免建置指令）。",
+            "開啟網址輸入 Supabase URL、Anon Key 與車主 Email／密碼，即可檢視 KPI、趨勢圖、黃金冷啟動篩選並一鍵匯出 features_with_G.csv。"
+          ]
+        },
+        {
+          "heading": "步驟 4：Android App 連線設定",
+          "items": [
+            "開啟 T33 Smart VCI App (v0.4.0) → 切至「🔋 電瓶 / Android Auto」分頁。",
+            "點選「☁️ 雲端同步與實測設定」，填入 Supabase URL、Anon Key、車主 Email／密碼與電瓶規格（如 720EN）。",
+            "之後每次發動（ΔI > 50 A）收到 BLE 啟動紀錄即自動本地推播告警並透過 4G/5G 加密上傳至 Supabase。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flash_and_install",
+      "priority": "high",
+      "status": "todo",
+      "badge": "需要您執行・硬體與手機更新",
+      "title": "2. 更新手機 APK (v0.4.0) 與車載 ESP32 韌體 (FW v0.3.1)",
+      "subtitle": "切回「韌體與 APK 下載」分頁即可直接下載或透過 Chrome USB 燒錄。",
+      "steps": [
+        {
+          "heading": "手機端更新",
+          "items": [
+            "下載並安裝 T33SmartVCI_v0.4.0.apk（arm64-v8a / armeabi-v7a 瘦身版，32.34 MB）。"
+          ]
+        },
+        {
+          "heading": "ESP32 車載板更新（LilyGO T-CAN485 / WeAct CAN485）",
+          "items": [
+            "已升級至 v0.2.1+（min_spiffs.csv 分區）者：直接使用 App 設定頁「無線 OTA 韌體升級」推送 T33SmartVCI_v0.3.1_*.bin。",
+            "首次燒錄或舊分區者：以電腦 Chrome 點擊「🔌 Chrome USB 網頁燒錄」寫入 0x0 merged.bin。",
+            "v0.3.1 修正重點：P33A/L21B 車型互斥鎖定，徹底防止 P02F 共享 0x450 / 0x454 / 0x224 CAN ID 碰撞。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase4_vehicle_test",
+      "priority": "medium",
+      "status": "in_progress",
+      "badge": "需要您執行・實車驗證",
+      "title": "3. Phase 4 實車整合測試與保養廠實測回填",
+      "subtitle": "確認實車寫碼、SD 卡備份、黃金冷啟動同步與雲端上傳全鏈路穩定。",
+      "steps": [
+        {
+          "heading": "實車測試清單",
+          "items": [
+            "插入 SD 卡後於 23–26MY（16B）與 27MY（17B）實車驗證 Config 備份、寫入與驗證流程（含寫入中手機斷線續跑）。",
+            "確認 BLE 模式日常監控與工程模式 Wi-Fi↔BLE 一鍵切換正常，並確認冷車靜置 ≥ 4 小時後標記「當日第一筆黃金冷啟動」。",
+            "進廠保養量測電瓶時，於 App 回填實測 OCV / CCA / EN_measured，為 Phase 8 個人化 TinyML 校準累積 Ground Truth。"
+          ]
+        }
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase": "Phase 0",
+      "title": "雙端單倉架構與 REST/安全協定規範",
+      "status": "done",
+      "version": "v0.1.0",
+      "detail": "建立獨立倉庫與 vci_protocol_v1.md（WPA2/WPA3 獨立密碼、max_connection=1、X-VCI-Token、完整 JSON Schema）。"
+    },
+    {
+      "phase": "Phase 1",
+      "title": "T-CAN485 / WeAct Smart VCI 韌體與 WDT 根治",
+      "status": "done",
+      "version": "FW v0.1.3",
+      "detail": "HAL 抽象層、高強度 SoftAP、T33 UDS 引擎（16B/17B）、Core 1 HTTP API、RTC+NVS+SD 雙層黑盒子；實機驗證通過。"
+    },
+    {
+      "phase": "Phase 2 & 3",
+      "title": "Android 編譯環境與 Jetpack Compose 主控台",
+      "status": "done",
+      "version": "App v0.1.1",
+      "detail": "VciWifiBinder 強制綁定無網 Wi-Fi 並保留 4G 上網、備註/報告/LINE 分享、全域防閃退與 CrashActivity。"
+    },
+    {
+      "phase": "Phase 4",
+      "title": "實車整合驗證（23–26MY 16B / 27MY 17B）",
+      "status": "in_progress",
+      "version": "待實車補測",
+      "detail": "已完成 S24+ Wi-Fi 綁定與 4G 並存驗證；待插 SD 卡於實車完成完整寫碼與斷線續跑驗證。"
+    },
+    {
+      "phase": "Phase 5A & 5B",
+      "title": "BLE/Wi-Fi 雙模式隔離 ＋ A/B 雙槽無線 OTA",
+      "status": "done",
+      "version": "v0.2.0 – v0.2.1",
+      "detail": "min_spiffs.csv 雙槽 1.9 MB、POST /api/ota（SHA-256/板型/0xE9 校驗＋自動回滾保護）、手機端無線 OTA 升級器。"
+    },
+    {
+      "phase": "Phase 6",
+      "title": "一鍵 Wi-Fi→BLE 切回 ＋ 當日黃金冷啟動歸戶",
+      "status": "done",
+      "version": "FW v0.3.0 / v0.3.1",
+      "detail": "POST /api/mode/ble 免拆切回、BLE 自動校時、Soak ≥ 4h 門檻、SD 啟動佇列雙端去重；v0.3.1 新增 P33A/L21B 防 CAN ID 碰撞鎖定。"
+    },
+    {
+      "phase": "Phase 7A & 7B",
+      "title": "SQLite 19 欄特徵 ＋ 本地/Email 告警 ＋ Supabase & Cloudflare 儀表板",
+      "status": "done",
+      "version": "App v0.4.0",
+      "detail": "對齊 features_with_G.csv 19 欄特徵與實測回填、離線異常推播、TLS 1.3 + RLS 雲端同步、免建置儀表板（待使用者執行 5 分鐘雲端部署）。"
+    },
+    {
+      "phase": "Phase 8",
+      "title": "進階 TinyML 個人化線上校準與 RUL 換電預警",
+      "status": "planned",
+      "version": "規劃中",
+      "detail": "Multi-layer MLP / 1D-CNN 波形特徵、結合保養廠 Ground Truth 做單車 RLS 線阻校準、30–180 天退化趨勢推估剩餘壽命。"
+    },
+    {
+      "phase": "預留擴充",
+      "title": "BCM 低電流信號下地控制（GPIO 32/33 光耦繼電器）",
+      "status": "planned",
+      "version": "規格預留",
+      "detail": "依 vci_protocol_v1.md 預留 POST /api/io/pulse（50–2000 ms 非阻塞脈衝）介面，暫不實作。"
+    }
+  ]
+}

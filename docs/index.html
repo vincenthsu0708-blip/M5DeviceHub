@@ -224,6 +224,248 @@
       font-size: 12px;
       margin-top: 32px;
     }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+    }
+    .tab-btn {
+      flex: 1 1 200px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .tab-btn.active {
+      color: #0b1220;
+      background: linear-gradient(135deg, #38bdf8, #4ade80);
+    }
+    .tab-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.22);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    .tab-btn.active .tab-pill {
+      background: rgba(11, 18, 32, 0.20);
+      color: #0b1220;
+      border-color: rgba(11, 18, 32, 0.35);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .progress-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .stat-chip {
+      flex: 1 1 160px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-top: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .action-card {
+      background: var(--surface-2);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-left: 4px solid var(--amber);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 14px;
+    }
+    .action-card.medium {
+      border-color: rgba(56, 189, 248, 0.40);
+      border-left-color: var(--accent);
+    }
+    .action-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .action-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.40);
+    }
+    .action-card.medium .action-badge {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .action-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 4px 0;
+    }
+    .action-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    details.step-details {
+      margin-top: 8px;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+    details.step-details summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      user-select: none;
+      margin-bottom: 8px;
+    }
+    .step-group {
+      background: rgba(11, 18, 32, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .step-group h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    .step-group ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+    .step-group li { margin-bottom: 4px; }
+    .code-wrap {
+      position: relative;
+      margin-top: 8px;
+    }
+    .code-block {
+      margin: 0;
+      padding: 10px 12px;
+      background: #070d18;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+      color: #7dd3fc;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      line-height: 1.5;
+    }
+    .copy-mini {
+      margin-top: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+    .phase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .phase-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .phase-status {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .phase-status.done {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.38);
+    }
+    .phase-status.in_progress {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.42);
+    }
+    .phase-status.planned {
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.30);
+    }
+    .phase-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .phase-ver {
+      font-size: 12px;
+      color: var(--accent);
+      margin-left: 6px;
+      font-weight: 600;
+    }
+    .phase-detail {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
@@ -242,19 +484,36 @@
       <div id="quick-nav" class="quick-nav"></div>
     </header>
 
-    <main id="app-list">
-      <div class="card"><p>正在載入下載清單...</p></div>
-    </main>
+    <nav class="tab-bar" role="tablist" aria-label="功能分頁">
+      <button id="tab-btn-downloads" class="tab-btn active" type="button" role="tab" aria-selected="true" onclick="switchTab('downloads')">
+        📦 韌體與 APK 下載
+      </button>
+      <button id="tab-btn-progress" class="tab-btn" type="button" role="tab" aria-selected="false" onclick="switchTab('progress')">
+        📋 專案進度與待辦 <span id="action-count-pill" class="tab-pill">待辦</span>
+      </button>
+    </nav>
 
-    <section class="guide">
-      <h3>📱 Android Auto 免審核 APK 安裝與實車顯示步驟</h3>
-      <ol>
-        <li>使用手機瀏覽器點擊上方「<strong>下載 APK</strong>」並完成安裝（若系統提示未知來源安裝，請先允許瀏覽器安裝）。</li>
-        <li>開啟手機「設定」→ 搜尋「<strong>Android Auto</strong>」→ 滑至最底部，連續點擊「<strong>版本</strong>」10 次啟用開發者模式。</li>
-        <li>點擊右上角選單（⋮）→ 進入「<strong>開發人員設定</strong>」→ 勾選「<strong>不明的來源 (Unknown sources)</strong>」。</li>
-        <li>連接車機（有線或無線 Android Auto 皆可），於車機媒體 App 清單中開啟「<strong>CAN 電瓶監控</strong>」即可即時檢視電瓶數據與歷程圖卡。</li>
-      </ol>
-    </section>
+    <div id="tab-downloads" class="tab-panel active" role="tabpanel">
+      <main id="app-list">
+        <div class="card"><p>正在載入下載清單...</p></div>
+      </main>
+
+      <section class="guide">
+        <h3>📱 Android Auto 免審核 APK 安裝與實車顯示步驟</h3>
+        <ol>
+          <li>使用手機瀏覽器點擊上方「<strong>下載 APK</strong>」並完成安裝（若系統提示未知來源安裝，請先允許瀏覽器安裝）。</li>
+          <li>開啟手機「設定」→ 搜尋「<strong>Android Auto</strong>」→ 滑至最底部，連續點擊「<strong>版本</strong>」10 次啟用開發者模式。</li>
+          <li>點擊右上角選單（⋮）→ 進入「<strong>開發人員設定</strong>」→ 勾選「<strong>不明的來源 (Unknown sources)</strong>」。</li>
+          <li>連接車機（有線或無線 Android Auto 皆可），於車機媒體 App 清單中開啟「<strong>CAN 電瓶監控</strong>」即可即時檢視電瓶數據與歷程圖卡。</li>
+        </ol>
+      </section>
+    </div>
+
+    <div id="tab-progress" class="tab-panel" role="tabpanel">
+      <div id="progress-root">
+        <div class="card"><p>正在載入專案執行進度...</p></div>
+      </div>
+    </div>
 
     <footer>
       M5DeviceHub • Powered by GitHub Pages &amp; ESP Web Tools
@@ -262,6 +521,15 @@
   </div>
 
   <script>
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function formatBytes(bytes) {
       if (!bytes && bytes !== 0) return "--";
       if (bytes < 1024) return bytes + " B";
@@ -269,12 +537,27 @@
       return (bytes / (1024 * 1024)).toFixed(2) + " MB";
     }
 
-    function copyText(text, btn) {
+    function copyText(text, btn, labelDone) {
       navigator.clipboard?.writeText(text).then(() => {
         const old = btn.textContent;
-        btn.textContent = "已複製 SHA256 ✓";
+        btn.textContent = labelDone || "已複製 SHA256 ✓";
         setTimeout(() => (btn.textContent = old), 1600);
       });
+    }
+
+    function switchTab(name, updateHash = true) {
+      const target = name === "progress" ? "progress" : "downloads";
+      ["downloads", "progress"].forEach((t) => {
+        const panel = document.getElementById("tab-" + t);
+        const btn = document.getElementById("tab-btn-" + t);
+        const active = t === target;
+        panel.classList.toggle("active", active);
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      if (updateHash && location.hash !== "#" + target) {
+        history.replaceState(null, "", "#" + target);
+      }
     }
 
     async function loadCatalog() {
@@ -357,7 +640,149 @@
       }
     }
 
+    async function loadProjectStatus() {
+      const root = document.getElementById("progress-root");
+      const pill = document.getElementById("action-count-pill");
+      try {
+        const res = await fetch("firmware/project_status.json?t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const st = await res.json();
+
+        const phases = st.phases || [];
+        const doneCount = phases.filter((p) => p.status === "done").length;
+        const totalCore = phases.length;
+        const pct = totalCore > 0 ? Math.round((doneCount / totalCore) * 100) : 0;
+        const actions = st.user_actions || [];
+        const pendingActions = actions.filter((a) => a.status !== "done").length;
+        if (pill) {
+          pill.textContent = pendingActions > 0 ? `您需執行 ${pendingActions}` : "已全數完成";
+        }
+
+        let html = `
+          <section class="card">
+            <div class="card-head">
+              <div class="card-icon">🧭</div>
+              <div>
+                <h2>${escapeHtml(st.project_name)} — 執行進度總覽</h2>
+                <p>${escapeHtml(st.summary)}</p>
+              </div>
+            </div>
+            <div class="progress-summary">
+              <div class="stat-chip">
+                <div class="stat-label">目前最新發布版本</div>
+                <div class="stat-val" style="font-size:14px;">${escapeHtml(st.current_version)}</div>
+              </div>
+              <div class="stat-chip">
+                <div class="stat-label">來源分支 / Commit</div>
+                <div class="stat-val" style="font-size:14px;">${escapeHtml(st.branch)} @ ${escapeHtml(st.commit)}</div>
+              </div>
+              <div class="stat-chip">
+                <div class="stat-label">階段完成度</div>
+                <div class="stat-val">${doneCount} / ${totalCore}（${pct}%）</div>
+              </div>
+              <div class="stat-chip">
+                <div class="stat-label">進度更新時間</div>
+                <div class="stat-val" style="font-size:14px;">${escapeHtml(st.updated_at)}</div>
+              </div>
+            </div>
+            <div class="progress-track" aria-label="階段完成度 ${pct}%">
+              <div class="progress-fill" style="width:${pct}%;"></div>
+            </div>
+          </section>
+        `;
+
+        html += `
+          <section class="card">
+            <div class="card-head">
+              <div class="card-icon">⚡</div>
+              <div>
+                <h2>需要您執行的待辦項目（共 ${pendingActions} 項）</h2>
+                <p>以下項目涉及您的個人雲端帳號（Supabase / Resend / Cloudflare）或實車／硬體端操作，請依步驟完成。</p>
+              </div>
+            </div>
+        `;
+
+        actions.forEach((act, idx) => {
+          const priorityClass = act.priority === "medium" ? " medium" : "";
+          const openAttr = idx === 0 ? " open" : "";
+          html += `
+            <div class="action-card${priorityClass}">
+              <div class="action-head">
+                <span class="action-badge">${escapeHtml(act.badge || "需要您執行")}</span>
+              </div>
+              <div class="action-title">${escapeHtml(act.title)}</div>
+              <div class="action-sub">${escapeHtml(act.subtitle || "")}</div>
+              <details class="step-details"${openAttr}>
+                <summary>展開／收合詳細執行步驟</summary>
+          `;
+          (act.steps || []).forEach((sg, sIdx) => {
+            html += `<div class="step-group"><h4>${escapeHtml(sg.heading)}</h4><ul>`;
+            (sg.items || []).forEach((item) => {
+              html += `<li>${escapeHtml(item)}</li>`;
+            });
+            html += `</ul>`;
+            if (sg.code) {
+              const codeId = `code-${idx}-${sIdx}`;
+              html += `
+                <div class="code-wrap">
+                  <pre class="code-block" id="${codeId}">${escapeHtml(sg.code)}</pre>
+                  <button class="btn btn-outline copy-mini" type="button" onclick="copyText(document.getElementById('${codeId}').textContent, this, '已複製指令 ✓')">📋 複製指令</button>
+                </div>
+              `;
+            }
+            html += `</div>`;
+          });
+          html += `</details></div>`;
+        });
+        html += `</section>`;
+
+        html += `
+          <section class="card">
+            <div class="card-head">
+              <div class="card-icon">🗺️</div>
+              <div>
+                <h2>階段開發路線圖（Phase 0 ～ Phase 8）</h2>
+                <p>完整追蹤韌體、Android App 與雲端平台各階段完成狀態。</p>
+              </div>
+            </div>
+            <div class="phase-list">
+        `;
+
+        const statusMap = {
+          done: { cls: "done", text: "✅ 已完成" },
+          in_progress: { cls: "in_progress", text: "🟡 進行中" },
+          planned: { cls: "planned", text: "⏳ 規劃中" }
+        };
+
+        phases.forEach((p) => {
+          const sm = statusMap[p.status] || statusMap.planned;
+          html += `
+            <div class="phase-item">
+              <span class="phase-status ${sm.cls}">${sm.text}</span>
+              <div>
+                <div class="phase-title">${escapeHtml(p.phase)}：${escapeHtml(p.title)}<span class="phase-ver">${escapeHtml(p.version)}</span></div>
+                <div class="phase-detail">${escapeHtml(p.detail)}</div>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `</div></section>`;
+        root.innerHTML = html;
+      } catch (err) {
+        root.innerHTML = `<div class="card"><p style="color:#f87171;">無法載入 project_status.json：${err.message}</p></div>`;
+      }
+    }
+
+    if (location.hash === "#progress") {
+      switchTab("progress", false);
+    }
+    window.addEventListener("hashchange", () => {
+      switchTab(location.hash === "#progress" ? "progress" : "downloads", false);
+    });
+
     loadCatalog();
+    loadProjectStatus();
   </script>
 </body>
 </html>
