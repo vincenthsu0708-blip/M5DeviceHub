@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 03:47 UTC",
+  "updated_at": "2026-12-08 11:47 UTC+8",
   "version": "2026.12.08-98c930c",
   "apps": [
     {
@@ -13,7 +13,7 @@
           "device_name": "LilyGO T-CAN485 (Dual-Mode BLE+VCI+OTA+ColdStart)",
           "chip_family": "ESP32",
           "version": "0.3.1-98c930c",
-          "built_at": "2026-12-08 03:47 UTC",
+          "built_at": "2026-12-08 11:47 UTC+8",
           "sd_bin": "firmware/t33_smartvci/T33SmartVCI_v0.3.1_TCAN485.bin",
           "sd_filename": "T33SmartVCI_v0.3.1_TCAN485.bin",
           "sd_size": 1207088,
@@ -29,7 +29,7 @@
           "device_name": "WeAct CAN485 (Dual-Mode BLE+VCI+OTA+ColdStart)",
           "chip_family": "ESP32",
           "version": "0.3.1-98c930c",
-          "built_at": "2026-12-08 03:47 UTC",
+          "built_at": "2026-12-08 11:47 UTC+8",
           "sd_bin": "firmware/t33_smartvci/T33SmartVCI_v0.3.1_WeAct.bin",
           "sd_filename": "T33SmartVCI_v0.3.1_WeAct.bin",
           "sd_size": 1207168,
@@ -80,7 +80,7 @@
           "device_name": "LilyGO T-CAN485",
           "chip_family": "ESP32",
           "version": "2026.12.07-bb58c70",
-          "built_at": "2026-12-07 06:48 UTC",
+          "built_at": "2026-12-07 14:48 UTC+8",
           "sd_bin": "firmware/can_gateway_ble/CanGatewayBle_TCAN485.bin",
           "sd_filename": "CanGatewayBle_TCAN485.bin",
           "sd_size": 1252048,
@@ -96,7 +96,7 @@
           "device_name": "WeAct CAN485",
           "chip_family": "ESP32",
           "version": "2026.12.07-bb58c70",
-          "built_at": "2026-12-07 06:48 UTC",
+          "built_at": "2026-12-07 14:48 UTC+8",
           "sd_bin": "firmware/can_gateway_ble/CanGatewayBle_WeAct.bin",
           "sd_filename": "CanGatewayBle_WeAct.bin",
           "sd_size": 1252112,
