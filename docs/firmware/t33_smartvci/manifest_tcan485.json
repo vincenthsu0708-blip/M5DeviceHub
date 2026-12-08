@@ -1,6 +1,6 @@
 {
   "name": "T33 Smart VCI (LilyGO T-CAN485 Dual-Mode+OTA+ColdStart)",
-  "version": "0.3.0-14fa8f8",
+  "version": "0.3.1-98c930c",
   "new_install_prompt_erase": false,
   "builds": [
     {
