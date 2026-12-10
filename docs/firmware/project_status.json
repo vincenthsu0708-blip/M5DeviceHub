@@ -1,17 +1,47 @@
 {
-  "updated_at": "2026-12-08 11:47 UTC+8",
+  "updated_at": "2026-12-10 17:29 UTC+8",
   "project_name": "T33_SmartVCI_Suite",
   "branch": "feat/android-auto-ble-battery",
-  "commit": "98c930c",
-  "current_version": "FW v0.3.1 (P33A/P02F Anti-Collision) ＋ Android App v0.4.0 (Phase 7 Cloud Sync)",
-  "summary": "Phase 0–3、5A/5B、6、7A/7B 開發與建置皆已完成並上架至 M5DeviceHub；目前重點為雲端 5 分鐘部署、FW v0.3.1 / App v0.4.0 實機更新與 Phase 4 實車整合驗證。",
+  "commit": "971f5e3",
+  "current_version": "FW v0.3.2 (SD .asc Replay) ＋ Android App v0.4.1 (公式＋TinyML 雙引擎對照)",
+  "summary": "已完成 Phase 0–3、5A/5B、6、7A/7B 與 SD 卡根目錄 No.01~08.asc 實車波形回放＋雙引擎 CCA/SOH 並列對照；您已完成手機 App v0.4.0 安裝與 T-CAN485 無線 OTA 驗證，目前可直接覆蓋升級 App v0.4.1 並無線 OTA 至 FW v0.3.2 體驗 SD .asc 波形回放與雲端 5 分鐘部署。",
   "user_actions": [
+    {
+      "id": "flash_and_asc_test",
+      "priority": "high",
+      "status": "todo",
+      "badge": "需要您執行・立即體驗 .asc 回放",
+      "title": "1. 升級 App v0.4.1（可直接覆蓋）並無線 OTA 更新至 FW v0.3.2",
+      "subtitle": "將 No.01.asc～No.08.asc 放入 SD 卡根目錄即可於手機即時檢視波形與 6-STEP 公式 vs TinyML 雙引擎 CCA/SOH。",
+      "steps": [
+        {
+          "heading": "手機端更新（同簽章，免移除舊版）",
+          "items": [
+            "切回「📦 韌體與 APK 下載」下載並直接覆蓋安裝 T33SmartVCI_v0.4.1.apk。"
+          ]
+        },
+        {
+          "heading": "T-CAN485 / WeAct CAN485 無線 OTA 升級至 FW v0.3.2",
+          "items": [
+            "手機下載純 App 檔 T33SmartVCI_v0.3.2_TCAN485.bin（或 WeAct 版）。",
+            "進入工程模式連上 Wi-Fi → 設定頁點擊「選擇純 App .bin 並無線升級」→ 重啟後點「🔋 切回 BLE 日常電瓶監控模式」。"
+          ]
+        },
+        {
+          "heading": "SD 卡 .asc 波形與雙引擎實測",
+          "items": [
+            "將 No.01.asc～No.08.asc 複製到 MicroSD 卡根目錄並插入板子。",
+            "開啟 App「🔋 電瓶 / Android Auto」→ 連線 BLE → 在「📂 SD 卡 .asc 波形回放」點「🔄 掃描」，選倍速（建議 10x）後點選 No.01.asc～No.08.asc 即可觀看即時波形與「🔬 雙引擎啟動健康度對照（6-STEP 公式 vs TinyML）」。"
+          ]
+        }
+      ]
+    },
     {
       "id": "cloud_deploy",
       "priority": "high",
       "status": "todo",
       "badge": "需要您執行・約 5 分鐘",
-      "title": "1. 雲端後端與儀表板部署（T33_SmartVCI_Suite/cloud/README.md）",
+      "title": "2. 雲端後端與儀表板部署（T33_SmartVCI_Suite/cloud/README.md）",
       "subtitle": "免費建立高資安（PostgreSQL RLS + TLS 1.3）電瓶遙測雲端、Email 告警與 Cloudflare Pages 私有儀表板。",
       "steps": [
         {
@@ -42,33 +72,9 @@
         {
           "heading": "步驟 4：Android App 連線設定",
           "items": [
-            "開啟 T33 Smart VCI App (v0.4.0) → 切至「🔋 電瓶 / Android Auto」分頁。",
-            "點選「☁️ 雲端同步與實測設定」，填入 Supabase URL、Anon Key、車主 Email／密碼與電瓶規格（如 720EN）。",
-            "之後每次發動（ΔI > 50 A）收到 BLE 啟動紀錄即自動本地推播告警並透過 4G/5G 加密上傳至 Supabase。"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "flash_and_install",
-      "priority": "high",
-      "status": "todo",
-      "badge": "需要您執行・硬體與手機更新",
-      "title": "2. 更新手機 APK (v0.4.0) 與車載 ESP32 韌體 (FW v0.3.1)",
-      "subtitle": "切回「韌體與 APK 下載」分頁即可直接下載或透過 Chrome USB 燒錄。",
-      "steps": [
-        {
-          "heading": "手機端更新",
-          "items": [
-            "下載並安裝 T33SmartVCI_v0.4.0.apk（arm64-v8a / armeabi-v7a 瘦身版，32.34 MB）。"
-          ]
-        },
-        {
-          "heading": "ESP32 車載板更新（LilyGO T-CAN485 / WeAct CAN485）",
-          "items": [
-            "已升級至 v0.2.1+（min_spiffs.csv 分區）者：直接使用 App 設定頁「無線 OTA 韌體升級」推送 T33SmartVCI_v0.3.1_*.bin。",
-            "首次燒錄或舊分區者：以電腦 Chrome 點擊「🔌 Chrome USB 網頁燒錄」寫入 0x0 merged.bin。",
-            "v0.3.1 修正重點：P33A/L21B 車型互斥鎖定，徹底防止 P02F 共享 0x450 / 0x454 / 0x224 CAN ID 碰撞。"
+            "開啟 T33 Smart VCI App → 切至「🔋 電瓶 / Android Auto」分頁。",
+            "點選「☁️ 雲端同步設定」，填入 Supabase URL、Anon Key、車主 Email／密碼與電瓶規格（如 720EN）。",
+            "之後每次實車發動（ΔI > 50 A）收到 BLE 啟動紀錄即自動本地推播告警並透過 4G/5G 加密上傳至 Supabase（SD .asc 回放不會污染雲端）。"
           ]
         }
       ]
@@ -130,17 +136,17 @@
     },
     {
       "phase": "Phase 6",
-      "title": "一鍵 Wi-Fi→BLE 切回 ＋ 當日黃金冷啟動歸戶",
+      "title": "一鍵 Wi-Fi→BLE 切回 ＋ 黃金冷啟動歸戶 ＋ SD .asc 回放引擎",
       "status": "done",
-      "version": "FW v0.3.0 / v0.3.1",
-      "detail": "POST /api/mode/ble 免拆切回、BLE 自動校時、Soak ≥ 4h 門檻、SD 啟動佇列雙端去重；v0.3.1 新增 P33A/L21B 防 CAN ID 碰撞鎖定。"
+      "version": "FW v0.3.0 – v0.3.2",
+      "detail": "POST /api/mode/ble 免拆切回、BLE 自動校時、Soak ≥ 4h 門檻、SD 啟動佇列雙端去重；v0.3.1 新增 P33A/L21B 防碰撞鎖定；v0.3.2 新增 SD 根目錄 No.01~08.asc 離線波形回放（1x/5x/10x/20x）。"
     },
     {
       "phase": "Phase 7A & 7B",
-      "title": "SQLite 19 欄特徵 ＋ 本地/Email 告警 ＋ Supabase & Cloudflare 儀表板",
+      "title": "SQLite 19 欄特徵 ＋ 公式/TinyML 雙引擎對照 ＋ Supabase & Cloudflare 儀表板",
       "status": "done",
-      "version": "App v0.4.0",
-      "detail": "對齊 features_with_G.csv 19 欄特徵與實測回填、離線異常推播、TLS 1.3 + RLS 雲端同步、免建置儀表板（待使用者執行 5 分鐘雲端部署）。"
+      "version": "App v0.4.0 – v0.4.1",
+      "detail": "對齊 features_with_G.csv 19 欄特徵與實測回填、離線異常推播、TLS 1.3 + RLS 雲端同步、免建置儀表板；v0.4.1 新增 SD .asc 選檔回放與 6-STEP 物理公式 vs TinyML 並列對照卡。"
     },
     {
       "phase": "Phase 8",
