@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026-12-11 09:10 UTC+8",
+  "updated_at": "2026-12-11 13:00 UTC+8",
   "project_name": "T33_SmartVCI_Suite",
   "branch": "feat/android-auto-ble-battery",
-  "commit": "1bfd77f",
-  "current_version": "FW v0.3.3 (SD No.0x.asc Replay) ＋ Android App v0.4.1 (公式＋TinyML 雙引擎對照)",
-  "summary": "已完成 Phase 0–3、5A/5B、6、7A/7B 與 SD 卡根目錄 No.0x.asc 專屬掃描回放＋雙引擎 CCA/SOH 並列對照；目前可直接覆蓋升級 App v0.4.1 並無線 OTA 至 FW v0.3.3 體驗 SD No.01~08.asc 波形回放與雲端 5 分鐘部署。",
+  "commit": "184a19c",
+  "current_version": "FW v0.3.4 (CAL 狀態機暫存結算) ＋ Android App v0.4.2 (LIVE/REPLAY 雙引擎對照)",
+  "summary": "已完成 Phase 0–3、5A/5B、6、7A/7B，並於 FW v0.3.4 / App v0.4.2 完整移植 T-CAN485_Logger CAL 狀態機暫存（CrankSessionCache：AutoACC→IGN→CRANK→ENG RUN 條件成立才一次結算 CCA/SOH，徹底修正盤中誤算）；目前可直接覆蓋升級 App v0.4.2 並無線 OTA 至 FW v0.3.4 驗證 No.01~08.asc 與實車準確度。",
   "user_actions": [
     {
       "id": "flash_and_asc_test",
       "priority": "high",
       "status": "todo",
-      "badge": "需要您執行・立即體驗 .asc 回放",
-      "title": "1. 升級 App v0.4.1（可直接覆蓋）並無線 OTA 更新至 FW v0.3.3",
-      "subtitle": "將 No.01.asc～No.08.asc 放入 SD 卡根目錄（僅掃描 No.0x.asc，自動忽略其他雜檔），即可即時檢視波形與 6-STEP 公式 vs TinyML 雙引擎 CCA/SOH。",
+      "badge": "需要您執行・立即驗證 CAL 準確度",
+      "title": "1. 升級 App v0.4.2（可直接覆蓋）並無線 OTA 更新至 FW v0.3.4",
+      "subtitle": "FW v0.3.4 嚴格依照 T-CAN485_Logger CAL 狀態機暫存（Sleep→AutoACC→IGN +2s/+5s→CRANK→ENG RUN 10 筆 T_bat）條件成立後一次計算 CCA/SOH。",
       "steps": [
         {
           "heading": "手機端更新（同簽章，免移除舊版）",
           "items": [
-            "切回「📦 韌體與 APK 下載」下載並直接覆蓋安裝 T33SmartVCI_v0.4.1.apk。"
+            "切回「📦 韌體與 APK 下載」下載並直接覆蓋安裝 T33SmartVCI_v0.4.2.apk。"
           ]
         },
         {
-          "heading": "T-CAN485 / WeAct CAN485 無線 OTA 升級至 FW v0.3.3",
+          "heading": "T-CAN485 / WeAct CAN485 無線 OTA 升級至 FW v0.3.4",
           "items": [
-            "手機下載純 App 檔 T33SmartVCI_v0.3.3_TCAN485.bin（或 WeAct 版）。",
+            "手機下載純 App 檔 T33SmartVCI_v0.3.4_TCAN485.bin（或 WeAct 版）。",
             "進入工程模式連上 Wi-Fi → 設定頁點擊「選擇純 App .bin 並無線升級」→ 重啟後點「🔋 切回 BLE 日常電瓶監控模式」。"
           ]
         },
@@ -136,17 +136,17 @@
     },
     {
       "phase": "Phase 6",
-      "title": "一鍵 Wi-Fi→BLE 切回 ＋ 黃金冷啟動歸戶 ＋ SD .asc 回放引擎",
+      "title": "一鍵 Wi-Fi→BLE 切回 ＋ 黃金冷啟動 ＋ CAL 狀態機與 SD .asc 回放",
       "status": "done",
-      "version": "FW v0.3.0 – v0.3.3",
-      "detail": "POST /api/mode/ble 免拆切回、BLE 自動校時、Soak ≥ 4h 門檻、SD 啟動佇列雙端去重；v0.3.1 新增 P33A/L21B 防碰撞鎖定；v0.3.2–v0.3.3 新增 SD 根目錄 No.0x.asc 專屬掃描與離線波形回放（1x/5x/10x/20x）。"
+      "version": "FW v0.3.0 – v0.3.4",
+      "detail": "POST /api/mode/ble、BLE 自動校時、Soak ≥ 4h；v0.3.1 防 P02F 碰撞；v0.3.2–v0.3.3 SD 根目錄 No.0x.asc 回放；v0.3.4 完整移植 T-CAN485_Logger CAL 狀態機暫存（AutoACC→IGN→CRANK→ENG RUN 條件成立一次結算）。"
     },
     {
       "phase": "Phase 7A & 7B",
       "title": "SQLite 19 欄特徵 ＋ 公式/TinyML 雙引擎對照 ＋ Supabase & Cloudflare 儀表板",
       "status": "done",
-      "version": "App v0.4.0 – v0.4.1",
-      "detail": "對齊 features_with_G.csv 19 欄特徵與實測回填、離線異常推播、TLS 1.3 + RLS 雲端同步、免建置儀表板；v0.4.1 新增 SD .asc 選檔回放與 6-STEP 物理公式 vs TinyML 並列對照卡。"
+      "version": "App v0.4.0 – v0.4.2",
+      "detail": "對齊 features_with_G.csv 19 欄特徵與實測回填、離線推播、TLS 1.3 + RLS 雲端同步；v0.4.1–v0.4.2 新增 SD No.0x.asc 回放、LIVE_CRANK/REPLAY_CRANK 條件結算與 6-STEP 物理公式 vs TinyML 並列對照卡。"
     },
     {
       "phase": "Phase 8",
