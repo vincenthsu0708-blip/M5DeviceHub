@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-10 17:29 UTC+8",
+  "updated_at": "2026-12-11 09:10 UTC+8",
   "project_name": "T33_SmartVCI_Suite",
   "branch": "feat/android-auto-ble-battery",
-  "commit": "971f5e3",
-  "current_version": "FW v0.3.2 (SD .asc Replay) ＋ Android App v0.4.1 (公式＋TinyML 雙引擎對照)",
-  "summary": "已完成 Phase 0–3、5A/5B、6、7A/7B 與 SD 卡根目錄 No.01~08.asc 實車波形回放＋雙引擎 CCA/SOH 並列對照；您已完成手機 App v0.4.0 安裝與 T-CAN485 無線 OTA 驗證，目前可直接覆蓋升級 App v0.4.1 並無線 OTA 至 FW v0.3.2 體驗 SD .asc 波形回放與雲端 5 分鐘部署。",
+  "commit": "1bfd77f",
+  "current_version": "FW v0.3.3 (SD No.0x.asc Replay) ＋ Android App v0.4.1 (公式＋TinyML 雙引擎對照)",
+  "summary": "已完成 Phase 0–3、5A/5B、6、7A/7B 與 SD 卡根目錄 No.0x.asc 專屬掃描回放＋雙引擎 CCA/SOH 並列對照；目前可直接覆蓋升級 App v0.4.1 並無線 OTA 至 FW v0.3.3 體驗 SD No.01~08.asc 波形回放與雲端 5 分鐘部署。",
   "user_actions": [
     {
       "id": "flash_and_asc_test",
       "priority": "high",
       "status": "todo",
       "badge": "需要您執行・立即體驗 .asc 回放",
-      "title": "1. 升級 App v0.4.1（可直接覆蓋）並無線 OTA 更新至 FW v0.3.2",
-      "subtitle": "將 No.01.asc～No.08.asc 放入 SD 卡根目錄即可於手機即時檢視波形與 6-STEP 公式 vs TinyML 雙引擎 CCA/SOH。",
+      "title": "1. 升級 App v0.4.1（可直接覆蓋）並無線 OTA 更新至 FW v0.3.3",
+      "subtitle": "將 No.01.asc～No.08.asc 放入 SD 卡根目錄（僅掃描 No.0x.asc，自動忽略其他雜檔），即可即時檢視波形與 6-STEP 公式 vs TinyML 雙引擎 CCA/SOH。",
       "steps": [
         {
           "heading": "手機端更新（同簽章，免移除舊版）",
@@ -21,9 +21,9 @@
           ]
         },
         {
-          "heading": "T-CAN485 / WeAct CAN485 無線 OTA 升級至 FW v0.3.2",
+          "heading": "T-CAN485 / WeAct CAN485 無線 OTA 升級至 FW v0.3.3",
           "items": [
-            "手機下載純 App 檔 T33SmartVCI_v0.3.2_TCAN485.bin（或 WeAct 版）。",
+            "手機下載純 App 檔 T33SmartVCI_v0.3.3_TCAN485.bin（或 WeAct 版）。",
             "進入工程模式連上 Wi-Fi → 設定頁點擊「選擇純 App .bin 並無線升級」→ 重啟後點「🔋 切回 BLE 日常電瓶監控模式」。"
           ]
         },
@@ -138,8 +138,8 @@
       "phase": "Phase 6",
       "title": "一鍵 Wi-Fi→BLE 切回 ＋ 黃金冷啟動歸戶 ＋ SD .asc 回放引擎",
       "status": "done",
-      "version": "FW v0.3.0 – v0.3.2",
-      "detail": "POST /api/mode/ble 免拆切回、BLE 自動校時、Soak ≥ 4h 門檻、SD 啟動佇列雙端去重；v0.3.1 新增 P33A/L21B 防碰撞鎖定；v0.3.2 新增 SD 根目錄 No.01~08.asc 離線波形回放（1x/5x/10x/20x）。"
+      "version": "FW v0.3.0 – v0.3.3",
+      "detail": "POST /api/mode/ble 免拆切回、BLE 自動校時、Soak ≥ 4h 門檻、SD 啟動佇列雙端去重；v0.3.1 新增 P33A/L21B 防碰撞鎖定；v0.3.2–v0.3.3 新增 SD 根目錄 No.0x.asc 專屬掃描與離線波形回放（1x/5x/10x/20x）。"
     },
     {
       "phase": "Phase 7A & 7B",
