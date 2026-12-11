@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-11 13:00 UTC+8",
+  "updated_at": "2026-12-11 13:20 UTC+8",
   "project_name": "T33_SmartVCI_Suite",
   "branch": "feat/android-auto-ble-battery",
-  "commit": "184a19c",
-  "current_version": "FW v0.3.4 (CAL 狀態機暫存結算) ＋ Android App v0.4.2 (LIVE/REPLAY 雙引擎對照)",
-  "summary": "已完成 Phase 0–3、5A/5B、6、7A/7B，並於 FW v0.3.4 / App v0.4.2 完整移植 T-CAN485_Logger CAL 狀態機暫存（CrankSessionCache：AutoACC→IGN→CRANK→ENG RUN 條件成立才一次結算 CCA/SOH，徹底修正盤中誤算）；目前可直接覆蓋升級 App v0.4.2 並無線 OTA 至 FW v0.3.4 驗證 No.01~08.asc 與實車準確度。",
+  "commit": "95c58cf",
+  "current_version": "FW v0.3.5 (CAL 狀態機＋啟動失敗防護) ＋ Android App v0.4.2 (雙引擎對照)",
+  "summary": "已完成 Phase 0–3、5A/5B、6、7A/7B，並於 FW v0.3.5 / App v0.4.2 完整對齊 T-CAN485_Logger CAL 狀態機暫存與啟動失敗防護（已通過 No.01 P33A 720EN、No.05 L21B 510EN、No.06 啟動失敗三組實車 log 驗證）；目前可直接覆蓋升級 App v0.4.2 並無線 OTA 至 FW v0.3.5。",
   "user_actions": [
     {
       "id": "flash_and_asc_test",
       "priority": "high",
       "status": "todo",
       "badge": "需要您執行・立即驗證 CAL 準確度",
-      "title": "1. 升級 App v0.4.2（可直接覆蓋）並無線 OTA 更新至 FW v0.3.4",
-      "subtitle": "FW v0.3.4 嚴格依照 T-CAN485_Logger CAL 狀態機暫存（Sleep→AutoACC→IGN +2s/+5s→CRANK→ENG RUN 10 筆 T_bat）條件成立後一次計算 CCA/SOH。",
+      "title": "1. 升級 App v0.4.2（可直接覆蓋）並無線 OTA 更新至 FW v0.3.5",
+      "subtitle": "FW v0.3.5 支援正常啟動（ENG RUN 7）與弱電瓶發動失敗（CRANK 6→3/2/5）自動結算，完整覆蓋 P33A (720EN) 與 L21B/P02F (510EN)。",
       "steps": [
         {
           "heading": "手機端更新（同簽章，免移除舊版）",
@@ -21,9 +21,9 @@
           ]
         },
         {
-          "heading": "T-CAN485 / WeAct CAN485 無線 OTA 升級至 FW v0.3.4",
+          "heading": "T-CAN485 / WeAct CAN485 無線 OTA 升級至 FW v0.3.5",
           "items": [
-            "手機下載純 App 檔 T33SmartVCI_v0.3.4_TCAN485.bin（或 WeAct 版）。",
+            "手機下載純 App 檔 T33SmartVCI_v0.3.5_TCAN485.bin（或 WeAct 版）。",
             "進入工程模式連上 Wi-Fi → 設定頁點擊「選擇純 App .bin 並無線升級」→ 重啟後點「🔋 切回 BLE 日常電瓶監控模式」。"
           ]
         },
@@ -138,8 +138,8 @@
       "phase": "Phase 6",
       "title": "一鍵 Wi-Fi→BLE 切回 ＋ 黃金冷啟動 ＋ CAL 狀態機與 SD .asc 回放",
       "status": "done",
-      "version": "FW v0.3.0 – v0.3.4",
-      "detail": "POST /api/mode/ble、BLE 自動校時、Soak ≥ 4h；v0.3.1 防 P02F 碰撞；v0.3.2–v0.3.3 SD 根目錄 No.0x.asc 回放；v0.3.4 完整移植 T-CAN485_Logger CAL 狀態機暫存（AutoACC→IGN→CRANK→ENG RUN 條件成立一次結算）。"
+      "version": "FW v0.3.0 – v0.3.5",
+      "detail": "POST /api/mode/ble、BLE 自動校時、Soak ≥ 4h；v0.3.1 防 P02F 碰撞；v0.3.2–v0.3.3 SD 根目錄 No.0x.asc 回放；v0.3.4–v0.3.5 完整移植 T-CAN485_Logger CAL 狀態機暫存（AutoACC→IGN→CRANK→ENG RUN 一次結算＋啟動失敗 6→3/2/5 防護）。"
     },
     {
       "phase": "Phase 7A & 7B",
